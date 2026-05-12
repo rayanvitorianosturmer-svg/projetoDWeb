@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Navegação */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* Seções */
+.content-section {
+    padding: 80px 20px;
+    height: 80vh;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Tema Claro (Padrão) */
+body.light-theme {
+    background-color: white;
+    color: black;
+}
+
+/* Tema Escuro */
+body.dark-theme {
+    background-color: #222;
+    color: white;
+}
+body.dark-theme header { background-color: #111; }
+body.dark-theme a { color: #4da6ff; }
+
+/* Formulário */
+form { display: flex; flex-direction: column; max-width: 400px; }
+input, textarea { margin-bottom: 10px; padding: 10px; }
+button { padding: 10px; cursor: pointer; }
+</style>
+<body>
+
+    <!-- Menu de Navegação -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            
+        </nav>
+    </header>
+
+    <!-- Seção Sobre Mim -->
+    <section id="sobre" class="content-section">
+        <h1>Sobre Mim</h1>
+        <p>Olá! Sou Rayan, tenho 19 anos, sou natural da cidade de Campina das Missões, continuo morando na mesma, faço faculdade a distancia (EAD) e estudo Ciência da Computação, no momento estou estudadndo a matéria de Desenvolvimento Web.
+
+        </p>
+        <p>Hobbies: Ler, programar e jogar.</p>
+    </section>
+
+    <!-- Seção Formação -->
+    <section id="formacao" class="content-section">
+        <h1>Formação</h1>
+        <ul>
+            <li>Técnico em Informática - E.E.E.B.João XXIII</li>
+        
+            <li>Idiomas: Português (Nativo), Inglês (Intermediário)</li>
+        </ul>
+    </section>
+
+    <!-- Seção Portfólio -->
+    <section id="portfolio" class="content-section">
+        <h1>Portfólio</h1>
+        <p>Veja meus projetos:</p>
+         <p>Não tenho muitos projetos realizados</p>
+         
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" class="content-section">
+        <h1>Contato</h1>
+        <form id="contact-form">
+            <input type="text" id="nome" placeholder="Seu Nome" required>
+            <input type="email" id="email" placeholder="Seu E-mail" required>
+            <textarea id="mensagem" placeholder="Sua Mensagem" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <script src="script.js">document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form');
+    const themeToggle = document.getElementById('theme-toggle');
+
+    // 1. Validação e Simulação de Envio
+    form.addEventListener('submit', (e) => {
+        e.preventDefault(); // Impede o envio real
+
+        const nome = document.getElementById('nome').value;
+        const email = document.getElementById('email').value;
+        const mensagem = document.getElementById('mensagem').value;
+
+        // Validação simples
+        if (nome === '' || email === '' || mensagem === '') {
+            alert('Por favor, preencha todos os campos!');
+            return;
+        }
+
+        // Validação de formato de email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Por favor, insira um e-mail válido!');
+            return;
+        }
+
+        // Simulação de envio
+        alert(`Obrigado, ${nome}! Mensagem enviada com sucesso!`);
+        form.reset(); // Limpa o formulário
+    });
+
+    // 2. Alternar Tema Claro/Escuro
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-theme');
+        document.body.classList.toggle('light-theme');
+    });
+});
+</script>
+</body>
+</html>
